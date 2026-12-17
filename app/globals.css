@@ -13,6 +13,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--fg); }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px; line-height: 1.6; }
+button, input, select, textarea { font-family: inherit; }
+.plain-font { font-family: system-ui, -apple-system, "Segoe UI", Roboto, monospace !important; }
 a { color: var(--accent); }
 .hero { text-align: center; padding: 48px 16px 32px; border-bottom: 1px solid var(--line); }
 .hero h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 6vw, 2.8rem); }
@@ -37,3 +39,14 @@ section h2 { margin: 0 0 12px; }
 .link { background: none; border: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; padding: 0; }
 code { background: var(--bg); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
 footer { text-align: center; color: var(--muted); padding: 24px 16px; }
+
+.fontbar { display: flex; justify-content: flex-end; padding: 8px 16px; }
+.fontpicker { display: flex; gap: 12px; align-items: center; font-size: 0.85em; color: var(--muted); }
+.fontpicker label, .picker3 label { display: flex; align-items: center; gap: 6px; }
+select { background: var(--card); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font-size: 1em; max-width: 100%; }
+select:disabled { opacity: 0.5; }
+.lead { font-size: 1.15em; margin-top: 0; }
+.picker3 { display: grid; gap: 12px; }
+.picker3 label { flex-direction: column; align-items: stretch; gap: 4px; color: var(--muted); }
+.lesson { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.lesson p { margin: 0; }

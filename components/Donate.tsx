@@ -49,11 +49,11 @@ export default function Donate() {
     <div className="donate">
       <div className="chips" role="group" aria-label="amount">
         {AMOUNTS.map((a) => (
-          <button key={a} type="button" className={a === amount ? "chip on" : "chip"} onClick={() => setAmount(a)}>
+          <button key={a} type="button" className={a === amount ? "chip on plain-font" : "chip plain-font"} onClick={() => setAmount(a)}>
             ₹{a}
           </button>
         ))}
-        <label className="custom">
+        <label className="custom plain-font">
           ₹
           <input
             type="number"
@@ -75,7 +75,7 @@ export default function Donate() {
       {qr && valid && <img src={qr} width={240} height={240} alt="UPI QR code for donation" className="qr" />}
 
       <p className="muted">
-        UPI id: <code>{UPI_ID}</code>{" "}
+        UPI id: <code className="plain-font">{UPI_ID}</code>{" "}
         <button type="button" className="link" onClick={copy}>{copied ? "copied" : "copy"}</button>
       </p>
       <p className="muted small">money goes directly to the school's UPI account.</p>

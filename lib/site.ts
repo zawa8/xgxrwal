@@ -1,10 +1,8 @@
-// all text of the site lives here - edit this file to change the content.
+// all text of the site lives here (written in xnglo spelling) - edit this file to change the content.
 export const site = {
   name: "xgxrwal onlain widya niketxn",
-  tagline: "online school",
-  about: "details about the school will be added here soon.",
-  // example: { title: "class 6 to 8 maths", detail: "mon to fri, 5 pm" }
-  classes: [] as { title: string; detail: string }[],
+  tagline: "xgxrwal onlain school prowaids education onlain in xnglo medium instead of hindi or english.",
+  about: "our school is free (fbse free boxrd of secondxry educxtion). but tu surwiwe wi need donxtion. so pliiz support us",
   contact: {
     email: "",
     phone: "",
