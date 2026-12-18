@@ -8,12 +8,12 @@ export type SchoolClass = { title: string; subjects: Subject[] };
 const subjects = (...titles: string[]): Subject[] => titles.map((title) => ({ title, chapters: [] }));
 
 // nursery, lkg, ukg, class 1-4
-const little = () => subjects("charts", "mxThs", "poems", "ews", "xnglohindi");
+const little = () => subjects("charts", "mxths", "poems", "ews", "xnglohindi");
 // class 5-10
-const middle = () => subjects("mxThs", "science", "social-science");
+const middle = () => subjects("mxths", "science", "social-science");
 // class 11-12
 const senior = () =>
-  subjects("xccountxncy", "economics", "chemistry", "physics", "biology", "mxThs", "python", "ai", "computer");
+  subjects("xccountxncy", "economics", "chemistry", "physics", "biology", "mxths", "python", "ai", "computer");
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
