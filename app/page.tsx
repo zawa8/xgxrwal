@@ -10,9 +10,11 @@ export default function Home() {
     <>
       <header className="hero">
         <h1>{site.name}</h1>
+        <p className="where">{site.location}</p>
         <p>{site.tagline}</p>
         <nav>
           <a href="#classes">classes</a>
+          <a href="#demo">{site.demo.title}</a>
           <a href="#donate">donate</a>
           {hasContact && <a href="#contact">contact</a>}
         </nav>
@@ -24,9 +26,41 @@ export default function Home() {
           <a className="btn" href="#donate">donate</a>
         </section>
 
+        <section id="rule">
+          <h2>{site.rule.title}</h2>
+          <ul className="rule plain-font">
+            {site.rule.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="different">
+          <h2>{site.different.title}</h2>
+          <ul className="bullets">
+            {site.different.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </section>
+
         <section id="classes">
           <h2>classes</h2>
           <ClassPicker />
+        </section>
+
+        <section id="demo">
+          <h2>{site.demo.title}</h2>
+          <p>{site.demo.text}</p>
+          <a
+            className="btn"
+            href={`https://wa.me/91${site.demo.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {site.demo.buttonLabel}
+          </a>
+          <p className="muted plain-font">{site.demo.whatsapp}</p>
         </section>
 
         <section id="donate">
@@ -46,7 +80,16 @@ export default function Home() {
         )}
       </main>
 
-      <footer>© {new Date().getFullYear()} {site.name}</footer>
+      <footer>
+        <p>
+          {site.links.map((l) => (
+            <a key={l.href} href={l.href} className="plain-font" target="_blank" rel="noopener noreferrer">
+              {l.label}
+            </a>
+          ))}
+        </p>
+        <p>© {new Date().getFullYear()} {site.name}</p>
+      </footer>
     </>
   );
 }
