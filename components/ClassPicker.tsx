@@ -38,13 +38,13 @@ export default function ClassPicker() {
         subzect
         <select
           value={si}
-          disabled={!cls}
+          disabled={!cls || cls.subjects.length === 0}
           onChange={(e) => {
             setSi(e.target.value);
             setHi("");
           }}
         >
-          <option value="">select subzect</option>
+          <option value="">{cls && cls.subjects.length === 0 ? "subzects will be added soon" : "select subzect"}</option>
           {cls?.subjects.map((s, i) => (
             <option key={s.title} value={i}>{s.title}</option>
           ))}
@@ -53,13 +53,20 @@ export default function ClassPicker() {
 
       <label>
         chapter
-        <select value={hi} disabled={!sub} onChange={(e) => setHi(e.target.value)}>
-          <option value="">select chapter</option>
+        <select value={hi} disabled={!sub || sub.chapters.length === 0} onChange={(e) => setHi(e.target.value)}>
+          <option value="">{sub && sub.chapters.length === 0 ? "chapters will be added soon" : "select chapter"}</option>
           {sub?.chapters.map((c, i) => (
             <option key={c.title} value={i}>{c.title}</option>
           ))}
         </select>
       </label>
+
+      {cls && sub && sub.chapters.length === 0 && (
+        <div className="lesson">
+          <strong>{cls.title} › {sub.title}</strong>
+          <p className="muted">chapters will be added soon.</p>
+        </div>
+      )}
 
       {cls && sub && chap && (
         <div className="lesson">

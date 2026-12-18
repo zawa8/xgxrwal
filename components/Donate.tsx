@@ -71,7 +71,7 @@ export default function Donate() {
         pay with UPI app (paytm, phonepe, google pay)
       </a>
 
-      <p className="muted">on computer: scan this QR with any UPI app</p>
+      <p className="muted">on computer: scan this code with any UPI app</p>
       {qr && valid && <img src={qr} width={240} height={240} alt="UPI QR code for donation" className="qr" />}
 
       <p className="muted">

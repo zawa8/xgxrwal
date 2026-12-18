@@ -1,19 +1,27 @@
 // classes > subjects > chapters shown in the 3 select boxes.
-// SAMPLE DATA - replace with the real syllabus. `url` is optional (link to a video / pdf / page of the lesson).
+// names are written in xnglo spelling, exactly as they are shown on the site.
+// chapters are empty for now (they will be ported from cbse/rbse with xnglotr). `url` is optional (link to the lesson).
 export type Chapter = { title: string; url?: string };
 export type Subject = { title: string; chapters: Chapter[] };
 export type SchoolClass = { title: string; subjects: Subject[] };
 
-const chapters = (n: number): Chapter[] =>
-  Array.from({ length: n }, (_, i) => ({ title: `chapter ${i + 1}` }));
+const subjects = (...titles: string[]): Subject[] => titles.map((title) => ({ title, chapters: [] }));
 
-const subjects = (): Subject[] => [
-  { title: "maths", chapters: chapters(3) },
-  { title: "science", chapters: chapters(3) },
-  { title: "social science", chapters: chapters(3) },
-];
+// nursery, lkg, ukg, class 1-4
+const little = () => subjects("charts", "mxThs", "poems", "ews", "xnglohindi");
+// class 5-10
+const middle = () => subjects("mxThs", "science", "social-science");
+// class 11-12
+const senior = () =>
+  subjects("xccountxncy", "economics", "chemistry", "physics", "biology", "mxThs", "python", "ai", "computer");
+
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 export const curriculum: SchoolClass[] = [
-  { title: "class 9", subjects: subjects() },
-  { title: "class 10", subjects: subjects() },
+  ...["nursery", "lkg", "ukg"].map((title) => ({ title, subjects: little() })),
+  ...range(1, 4).map((n) => ({ title: `class ${n}`, subjects: little() })),
+  ...range(5, 10).map((n) => ({ title: `class ${n}`, subjects: middle() })),
+  ...range(11, 12).map((n) => ({ title: `class ${n}`, subjects: senior() })),
+  // subjects of these are not decided yet
+  ...["commerce", "it", "zudicial", "pharmacy", "nursing"].map((title) => ({ title, subjects: [] as Subject[] })),
 ];
