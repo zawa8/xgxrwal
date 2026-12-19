@@ -26,9 +26,25 @@ export default function Home() {
           <a className="btn" href="#donate">donate</a>
         </section>
 
+        <section id="widio">
+          <h2>{site.video.title}</h2>
+          <video className="video" controls playsInline preload="metadata" poster={site.video.poster}>
+            <source src={site.video.src} type="video/mp4" />
+          </video>
+        </section>
+
         <section id="rule">
           <h2>{site.rule.title}</h2>
-          <ul className="rule plain-font">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="flag"
+            src="/flag.png"
+            width={1800}
+            height={1200}
+            loading="lazy"
+            alt="india tricolor flag with xnglo letters: saffron band with consonants, white band with vowels, green band with consonants in another xnglo font"
+          />
+          <ul className="rule">
             {site.rule.lines.map((l) => (
               <li key={l}>{l}</li>
             ))}

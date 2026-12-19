@@ -5,7 +5,9 @@ export const site = {
   tagline: "xgxrwal onlain school prowaids education onlain in xnglo medium instead of hindi or english.",
   about: "our school is free (fbse free boxrd of secondxry educxtion). but tu surwiwe wi need donxtion. so pliiz support us",
 
-  // how to read xnglo - shown in plain font (it has latin letters + indian scripts)
+  video: { title: "widio", src: "/video/xnar-alu.mp4", poster: "/video/poster.jpg" },
+
+  // how to read xnglo - shown in the font selected in the font picker
   rule: {
     title: "kuick rule",
     lines: [
