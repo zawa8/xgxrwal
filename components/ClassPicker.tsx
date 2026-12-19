@@ -71,10 +71,11 @@ export default function ClassPicker() {
       {cls && sub && chap && (
         <div className="lesson">
           <strong>{cls.title} › {sub.title} › {chap.title}</strong>
+          {chap.lesson && <div className="lesson-text">{chap.lesson}</div>}
           {chap.url ? (
             <a className="btn" href={chap.url} target="_blank" rel="noopener noreferrer">open lesson</a>
           ) : (
-            <p className="muted">lesson will be added soon.</p>
+            !chap.lesson && <p className="muted">lesson will be added soon.</p>
           )}
         </div>
       )}

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "content": "node scripts/make-lessons.mjs"
   },
   "dependencies": {
     "next": "15.5.9",
@@ -14,6 +15,7 @@
     "react-dom": "19.1.0"
   },
   "devDependencies": {
+    "@hscii/xnglotr": "^2.0.0",
     "@types/node": "22.10.2",
     "@types/qrcode": "1.5.5",
     "@types/react": "19.1.8",

@@ -1,0 +1,32 @@
+karxk
+
+xnxnya ne zanwi ki fees maf krane ke liye school ke prinsipxl ko klm se ptr likha.
+
+kya kam/kary/wrk/task kiya ?
+ans: likha
+isliye kirya/wrb is likha
+
+kuestion 1) kon/kisne likha?
+ans: xnxnya ne likha
+isliye krta-karxk is xnxnya
+
+kuestion 2) kya likha?
+ans: ptr likha
+isliye krm-karxk is ptr
+krta-karxk(xnxnya) not ekuxl tu krm-karxk(ptr) , isliye(so) kirya/wrb(likha) is skxrmk.
+
+kuestion 3) kisse(kis ozar/tool) se likha?
+ans: klm se likha
+isliye krn-karxk is klm
+
+kuestion 4) kiske liye likha ?
+ans: zanwi ki fees maf krane ke liye ( zanwi ke liye )
+isliye smprdan-karxk: zanwi
+
+kuestion 5.1) kiski fees?
+ans) zanwi ki fees
+isliye zanwi <- smbxndh karxk -> fees
+
+kuestion 5.2) kiske prinsipxl?
+ans) school ke prinsipxl
+isliye school <- smbxndh karxk -> prinsipxl

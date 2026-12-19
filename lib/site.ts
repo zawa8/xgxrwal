@@ -26,11 +26,15 @@ export const site = {
   demo: {
     title: "free demo class",
     text: "onlain: sikxr, bharxt & nri",
-    buttonLabel: "whxtsxpp",
+    buttonLabel: "whatsapp",
     whatsapp: "7291098286", // with country code 91 for the link
   },
 
-  links: [{ label: "xnglodiks.vercel.app", href: "https://xnglodiks.vercel.app" }],
+  links: [
+    { label: "xks.vercel.app", href: "https://xks.vercel.app" },
+    { label: "xngloai.vercel.app", href: "https://xngloai.vercel.app" },
+    { label: "xnglodiks.vercel.app", href: "https://xnglodiks.vercel.app" },
+  ],
 
   contact: {
     email: "",

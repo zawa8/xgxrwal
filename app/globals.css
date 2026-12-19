@@ -56,3 +56,5 @@ select:disabled { opacity: 0.5; }
 footer p { margin: 4px 0; }
 .video { display: block; width: 100%; max-width: 720px; border-radius: 12px; background: #000; }
 .flag { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 0 0 16px; }
+.lesson-text { white-space: pre-wrap; word-break: break-word; line-height: 1.8; border-top: 1px solid var(--line); padding-top: 10px; width: 100%; }
+footer p a { margin: 0 10px; }
