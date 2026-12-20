@@ -49,6 +49,11 @@ open / to do:
 - real contact details in `lib/site.ts`, set UPI env vars, look at fonts / video / charts on real phones (nobody has seen them on a phone yet), custom domain later, better voice for the video (owner can send his own recording).
 - security: the readme of the npm package `@hscii/xnglotr` shows the owner's npm login details - he was told to remove them and change the password (ask if done).
 
+## how lessons are made now / future plan (owner, 2026-12-20)
+- owner is happy with claude's created + transliterated lessons: he sends the syllabus (class > subject > chapter lists, cbse/rbse hindi or english source text) and claude writes the lessons in xnglo spelling (hindi -> `scripts/xnglo-lib.mjs` -> e23); the owner (teacher) checks them. text the owner writes himself (e.g. karxk, 2 examples) is kept exactly as he wrote it, even a `v` in `kva` (the lesson script only warns for such text).
+- later the site will have 2 kinds of users (not started): **content editors** (create new classes / subjects / chapters) and **teachers / students** (browse lessons and track progress).
+- ideas for that (nothing built yet): login by email otp like xks (`zawa8/xks`: `lib/otp.ts`, `lib/auth.ts`; resend needs a verified domain for other people), a database (neon), users with roles, classes / subjects / chapters in the database instead of git files (`lib/curriculum.ts`, `lib/charts.ts`, `content/`) with editor screens (live e23 check + hindi -> xnglohindi helper with xnglotr on the server), progress table (user, chapter, done, time).
+
 ## tests without a browser
 `npm i --no-save jsdom tsx`, render components with react-dom + `act`, run `TSX_TSCONFIG_PATH=tsconfig.test.json npx tsx test.tsx` with a temporary tsconfig that has `"jsx": "react-jsx"` (do not commit test files). good checks: class > subject > chapter flow, chart contents, e23 letters.
 

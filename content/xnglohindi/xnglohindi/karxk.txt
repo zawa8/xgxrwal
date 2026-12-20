@@ -1,5 +1,7 @@
 karxk
 
+eksample 1
+
 xnxnya ne zanwi ki fees maf krane ke liye school ke prinsipxl ko klm se ptr likha.
 
 kya kam/kary/wrk/task kiya ?
@@ -30,3 +32,20 @@ isliye zanwi <- smbxndh karxk -> fees
 kuestion 5.2) kiske prinsipxl?
 ans) school ke prinsipxl
 isliye school <- smbxndh karxk -> prinsipxl
+
+eksample 2
+
+tez hwa clne se kuch xnar perr se gir gye.
+wrb/kirya/action : gir gye
+
+kuestion 1) kon/kisne gir gye
+ans) xnar gir gye. so krta-karxk: xnar
+
+kuestion 2) kya gir gye
+ans) xnar gir gye. so krm-karxk: xnar
+krta-karxk =xnar= krm-karxk
+so kirya is xkxrmk kirya not skxrmk kirya
+
+kuestion 3) kxha(kva=where) se gira(seperetid)
+ans) perr se gira (xlxg ho gya)
+so xpadan-karxk

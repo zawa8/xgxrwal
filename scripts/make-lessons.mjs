@@ -14,14 +14,20 @@ function walk(dir) {
 }
 
 const out = {};
+const owner = new Set(); // text written by the owner himself: kept as he wrote it (only warn about non-e23 letters)
 for (const f of walk("content/hindi")) out[f.replace(/\.txt$/, "")] = await toE23(readFileSync(`content/hindi/${f}`, "utf8"));
-for (const f of walk("content/xnglohindi")) out[f.replace(/\.txt$/, "")] = readFileSync(`content/xnglohindi/${f}`, "utf8");
+for (const f of walk("content/xnglohindi")) {
+  const key = f.replace(/\.txt$/, "");
+  out[key] = readFileSync(`content/xnglohindi/${f}`, "utf8");
+  owner.add(key);
+}
 
 let bad = 0;
 for (const [k, v] of Object.entries(out)) {
   out[k] = v.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
   const letters = notE23(out[k]);
-  if (letters.length) { bad++; console.error(`NOT e23 in ${k}:`, letters.join(" ")); }
+  if (letters.length && owner.has(k)) console.warn(`note: ${k} (owner text, kept as written) has non-e23 letters:`, letters.join(" "));
+  else if (letters.length) { bad++; console.error(`NOT e23 in ${k}:`, letters.join(" ")); }
 }
 
 const keys = Object.keys(out).sort();
