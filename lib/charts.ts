@@ -1,0 +1,64 @@
+import type { Chart } from "./chart-types";
+
+// chart chapters of the "charts" subject. key = "charts/<chapter title>". all text is in xnglo spelling.
+// words written by the owner are kept as he wrote them; the other words were made with scripts/xnglo-words.mjs (xnglotr + e23).
+export const charts: Record<string, Chart> = {
+  "charts/xnglo xlphabets": {
+    kind: "cards",
+    sections: [
+      { title: "x", cards: [{ text: "xnar", pic: { svg: "pomegranate" } }, { text: "xmrud", pic: { svg: "guava" } }, { text: "xpple", pic: { emoji: "\u{1F34E}" } }, { text: "xrzun", pic: { emoji: "\u{1F3F9}" } }] },
+      { title: "a", cards: [{ text: "alu", pic: { emoji: "\u{1F954}" } }, { text: "aam", pic: { emoji: "\u{1F96D}" } }, { text: "aakh", pic: { emoji: "\u{1F441}\uFE0F" } }] },
+      { title: "e", cards: [{ text: "enxk", pic: { emoji: "\u{1F453}" } }, { text: "erri", note: "xnkle", pic: { emoji: "\u{1F9B6}" } }] },
+      { title: "i", cards: [{ text: "iit", note: "brick", pic: { emoji: "\u{1F9F1}" } }, { text: "iikh", note: "sugxrken", pic: { svg: "sugarcane" } }, { text: "inzn", pic: { emoji: "\u{1F682}" } }] },
+      { title: "u", cards: [{ text: "ullu", pic: { emoji: "\u{1F989}" } }, { text: "uut", pic: { emoji: "\u{1F42B}" } }] },
+      { title: "o", cards: [{ text: "ozar", pic: { emoji: "\u{1F6E0}\uFE0F" } }, { text: "oth", pic: { emoji: "\u{1F444}" } }] },
+      { title: "h", cards: [{ text: "hath", pic: { emoji: "\u{270B}" } }, { text: "hl", pic: { svg: "plough" } }, { text: "hathi", pic: { emoji: "\u{1F418}" } }] },
+      { title: "c", cards: [{ text: "cand", pic: { emoji: "\u{1F319}" } }, { text: "cmmc", pic: { emoji: "\u{1F944}" } }, { text: "ciriya", pic: { emoji: "\u{1F426}" } }] },
+      { title: "g", cards: [{ text: "gay", pic: { emoji: "\u{1F404}" } }, { text: "gazr", pic: { emoji: "\u{1F955}" } }, { text: "gend", pic: { emoji: "\u{26BD}" } }] },
+      { title: "w", cards: [{ text: "wn", pic: { emoji: "\u{1F332}" } }, { text: "wrsha", pic: { emoji: "\u{1F327}\uFE0F" } }, { text: "wayuyan", pic: { emoji: "\u{2708}\uFE0F" } }] },
+      { title: "b", cards: [{ text: "bkri", pic: { emoji: "\u{1F410}" } }, { text: "btkh", pic: { emoji: "\u{1F986}" } }, { text: "bndr", pic: { emoji: "\u{1F412}" } }] },
+      { title: "d", cards: [{ text: "diya", pic: { emoji: "\u{1FA94}" } }, { text: "dant", pic: { emoji: "\u{1F9B7}" } }, { text: "dwar", pic: { emoji: "\u{1F6AA}" } }] },
+      { title: "f", cards: [{ text: "ful", pic: { emoji: "\u{1F338}" } }, { text: "fl", pic: { emoji: "\u{1F347}" } }] },
+      { title: "k", cards: [{ text: "kml", pic: { svg: "lotus" } }, { text: "klm", pic: { emoji: "\u{1F58A}\uFE0F" } }, { text: "kbutr", pic: { emoji: "\u{1F54A}\uFE0F" } }] },
+      { title: "l", cards: [{ text: "lomri", pic: { emoji: "\u{1F98A}" } }, { text: "lal", pic: { color: "#e53935" } }] },
+      { title: "m", cards: [{ text: "mchli", pic: { emoji: "\u{1F41F}" } }, { text: "mor", pic: { emoji: "\u{1F99A}" } }, { text: "mkan", pic: { emoji: "\u{1F3E0}" } }] },
+      { title: "n", cards: [{ text: "nl", pic: { emoji: "\u{1F6B0}" } }, { text: "naw", pic: { emoji: "\u{26F5}" } }, { text: "ndi", pic: { emoji: "\u{1F3DE}\uFE0F" } }] },
+      { title: "p", cards: [{ text: "ptng", pic: { emoji: "\u{1FA81}" } }, { text: "ptr", pic: { emoji: "\u{2709}\uFE0F" } }] },
+      { title: "r", cards: [{ text: "rel", pic: { emoji: "\u{1F686}" } }, { text: "riksha", pic: { emoji: "\u{1F6FA}" } }] },
+      { title: "s", cards: [{ text: "samp", pic: { emoji: "\u{1F40D}" } }, { text: "surz", pic: { emoji: "\u{2600}\uFE0F" } }] },
+      { title: "t", cards: [{ text: "tara", pic: { emoji: "\u{2B50}" } }, { text: "tota", pic: { emoji: "\u{1F99C}" } }, { text: "tmatr", pic: { emoji: "\u{1F345}" } }] },
+      { title: "y", cards: [{ text: "yog", pic: { emoji: "\u{1F9D8}" } }] },
+      { title: "z", cards: [{ text: "zl", pic: { emoji: "\u{1F4A7}" } }, { text: "zhaz", pic: { emoji: "\u{1F6A2}" } }, { text: "zebra", pic: { emoji: "\u{1F993}" } }] }
+    ],
+  },
+  "charts/dizits": {
+    kind: "cards",
+    sections: [{ cards: [{ text: "wn", big: "1" }, { text: "tuu", big: "2" }, { text: "three", big: "3" }, { text: "four", big: "4" }, { text: "faiw", big: "5" }, { text: "siks", big: "6" }, { text: "sewen", big: "7" }, { text: "eet", big: "8" }, { text: "nain", big: "9" }, { text: "ten", big: "10" }] }],
+  },
+  "charts/deys": {
+    kind: "cards",
+    sections: [{ cards: [{ text: "sndey", big: "1" }, { text: "mndey", big: "2" }, { text: "tiyusdey", big: "3" }, { text: "wednesday", big: "4" }, { text: "thursday", big: "5" }, { text: "fraidey", big: "6" }, { text: "seterdey", big: "7" }] }],
+  },
+  "charts/mnth nems": {
+    kind: "cards",
+    sections: [{ cards: [{ text: "znwri", note: "31", big: "1" }, { text: "frwri", note: "28/29", big: "2" }, { text: "march", note: "31", big: "3" }, { text: "xpril", note: "30", big: "4" }, { text: "myi", note: "31", big: "5" }, { text: "zuun", note: "30", big: "6" }, { text: "zulai", note: "31", big: "7" }, { text: "xgxst", note: "31", big: "8" }, { text: "september", note: "30", big: "9" }, { text: "xktubr", note: "31", big: "10" }, { text: "nwxmbr", note: "30", big: "11" }, { text: "disxmbr", note: "31", big: "12" }] }],
+  },
+  "charts/color nems": {
+    kind: "cards",
+    sections: [{ cards: [{ text: "red", note: "lal", pic: { color: "#e53935" } }, { text: "blue", note: "nila", pic: { color: "#1e88e5" } }, { text: "green", note: "hra", pic: { color: "#43a047" } }, { text: "yellow", note: "pila", pic: { color: "#fdd835" } }, { text: "white", note: "sfed", pic: { color: "#ffffff" } }, { text: "black", note: "kala", pic: { color: "#212121" } }, { text: "orange", note: "narngi", pic: { color: "#fb8c00" } }, { text: "pink", note: "gulabi", pic: { color: "#f48fb1" } }, { text: "brown", note: "bhura", pic: { color: "#795548" } }, { text: "purple", note: "baingni", pic: { color: "#8e24aa" } }] }],
+  },
+  "charts/wowels": {
+    kind: "barakhadi",
+    // a consonant in the center circle, its vowel combinations in the orbit circles (k: ka ke ki ku ko kh kxm)
+    consonants: ["b", "c", "d", "f", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "w", "y", "z"],
+    orbit: ["a", "e", "i", "u", "o", "h", "xm"],
+  },
+  "charts/word formasn": {
+    kind: "cards",
+    sections: [
+      { title: "2 chr", cards: [{ text: "fl", pic: { emoji: "\u{1F347}" } }, { text: "zl", pic: { emoji: "\u{1F4A7}" } }, { text: "hl", pic: { svg: "plough" } }, { text: "nl", pic: { emoji: "\u{1F6B0}" } }, { text: "wn", pic: { emoji: "\u{1F332}" } }] },
+      { title: "3 chr", cards: [{ text: "kml", pic: { svg: "lotus" } }, { text: "klm", pic: { emoji: "\u{1F58A}\uFE0F" } }, { text: "lal", pic: { color: "#e53935" } }, { text: "hra", pic: { color: "#43a047" } }, { text: "ptr", pic: { emoji: "\u{2709}\uFE0F" } }] },
+      { title: "4 chr", cards: [{ text: "nila", pic: { color: "#1e88e5" } }, { text: "pila", pic: { color: "#fdd835" } }, { text: "kala", pic: { color: "#212121" } }, { text: "tara", pic: { emoji: "\u{2B50}" } }, { text: "tota", pic: { emoji: "\u{1F99C}" } }, { text: "diya", pic: { emoji: "\u{1FA94}" } }, { text: "badl", pic: { emoji: "\u{2601}\uFE0F" } }] }
+    ],
+  },
+};

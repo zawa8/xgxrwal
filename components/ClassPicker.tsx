@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ChartView from "@/components/ChartView";
 import { curriculum } from "@/lib/curriculum";
 
 // 3 select boxes: class > subject > chapter
@@ -71,11 +72,12 @@ export default function ClassPicker() {
       {cls && sub && chap && (
         <div className="lesson">
           <strong>{cls.title} › {sub.title} › {chap.title}</strong>
+          {chap.chart && <ChartView chart={chap.chart} />}
           {chap.lesson && <div className="lesson-text">{chap.lesson}</div>}
           {chap.url ? (
             <a className="btn" href={chap.url} target="_blank" rel="noopener noreferrer">open lesson</a>
           ) : (
-            !chap.lesson && <p className="muted">lesson will be added soon.</p>
+            !chap.lesson && !chap.chart && <p className="muted">lesson will be added soon.</p>
           )}
         </div>
       )}

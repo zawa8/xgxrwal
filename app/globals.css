@@ -58,3 +58,19 @@ footer p { margin: 4px 0; }
 .flag { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 10px; border: 1px solid var(--line); margin: 0 0 16px; }
 .lesson-text { white-space: pre-wrap; word-break: break-word; line-height: 1.8; border-top: 1px solid var(--line); padding-top: 10px; width: 100%; }
 footer p a { margin: 0 10px; }
+.lesson .chart, .lesson .barakhadi { width: 100%; }
+.csec { padding: 12px 0; border: 0; }
+.csec + .csec { border-top: 1px solid var(--line); }
+.ctitle { margin: 0 0 8px; font-size: 2rem; color: var(--accent); }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.ccard { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.cbig { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.cpic { min-height: 64px; display: flex; align-items: center; justify-content: center; }
+.pic-emoji { font-size: 3rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif !important; }
+.pic-svg { display: block; }
+.pic-color { display: inline-block; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--line); }
+.ctext { font-size: 1.4rem; line-height: 1.2; word-break: break-word; }
+.cnote { font-size: 0.85em; color: var(--muted); }
+.barakhadi .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.barakhadi .chip { padding: 6px 14px; font-size: 1.2rem; }
+.orbit-svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }

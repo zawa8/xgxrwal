@@ -4,37 +4,7 @@
 // e23 = x a e i u o h c g w b d f k l m n p r s t y z (23 letters, no j q v)
 // run: npm run content
 import { readdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { createRequire } from "node:module";
-const { hsciistr } = createRequire(import.meta.url)("@hscii/xnglotr");
-
-const E23 = new Set("xaeiuohcgwbdfklmnprstyz");
-
-async function xi38(text) {
-  const h = new hsciistr("uL", "xi38");
-  h.set_input(text);
-  await h.duztr();
-  return h.output.xi38;
-}
-
-// small fixes before xnglotr (xnglotr merges these sounds or writes them in a way e23 cannot)
-const prepare = (s) =>
-  s
-    .normalize("NFC")
-    .replace(/क्ष/g, "ksh") // ksh (xnglotr writes only s)
-    .replace(/ष/g, "श") // sh (like "wisheshn")
-    .replace(/ऐ|ै/g, "ai")
-    .replace(/औ/g, "ou")
-    .replace(/ः/g, "h") // visarga
-    .replace(/[ंँ](?=[\s.,;:!?()\-।]|$)/g, "n"); // nasal at the end of a word (hain, main, kitaben) - xnglotr drops it
-
-// xi38 (38 letters) -> e23 (23 letters)
-const reduce = (s) =>
-  s
-    .toLowerCase() // T D R N ... -> t d r n
-    .replace(/aa/g, "a")
-    .replace(/v/g, "h") // xnglotr writes ह as v
-    .replace(/q/g, "k")
-    .replace(/j/g, "z");
+import { toE23, notE23 } from "./xnglo-lib.mjs";
 
 function walk(dir) {
   if (!existsSync(dir)) return [];
@@ -44,14 +14,14 @@ function walk(dir) {
 }
 
 const out = {};
-for (const f of walk("content/hindi")) out[f.replace(/\.txt$/, "")] = reduce(await xi38(prepare(readFileSync(`content/hindi/${f}`, "utf8"))));
+for (const f of walk("content/hindi")) out[f.replace(/\.txt$/, "")] = await toE23(readFileSync(`content/hindi/${f}`, "utf8"));
 for (const f of walk("content/xnglohindi")) out[f.replace(/\.txt$/, "")] = readFileSync(`content/xnglohindi/${f}`, "utf8");
 
 let bad = 0;
 for (const [k, v] of Object.entries(out)) {
   out[k] = v.replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
-  const letters = new Set([...out[k]].filter((c) => /[a-z]/i.test(c) && !E23.has(c)));
-  if (letters.size) { bad++; console.error(`NOT e23 in ${k}:`, [...letters].join(" ")); }
+  const letters = notE23(out[k]);
+  if (letters.length) { bad++; console.error(`NOT e23 in ${k}:`, letters.join(" ")); }
 }
 
 const keys = Object.keys(out).sort();
