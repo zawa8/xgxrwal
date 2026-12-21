@@ -5,32 +5,35 @@ import Pic from "@/components/Pic";
 import type { Chart } from "@/lib/chart-types";
 import { anions, cations, compound, type Ion } from "@/lib/ions";
 
-// consonant in the center circle, vowel combinations in orbit circles (x before the consonant, the rest after it)
+// consonant in the center circle, vowel combinations in orbit circles (x vowels before the consonant, the rest after it)
 function Barakhadi({
-  consonants,
-  before,
-  after,
+  groups,
+  vowels,
   caption,
 }: {
-  consonants: string[];
-  before: string[];
-  after: string[];
+  groups: { title: string; consonants: string[] }[];
+  vowels: string[];
   caption?: string;
 }) {
-  const [sel, setSel] = useState(consonants[0]);
-  const labels = [...before.map((v) => v + sel), ...after.map((v) => sel + v)];
+  const [sel, setSel] = useState(groups[0].consonants[0]);
+  const labels = vowels.map((v) => (v.startsWith("x") ? v + sel : sel + v));
   const N = labels.length;
   const C = 150; // center
   const R = 108; // orbit radius
   return (
     <div className="barakhadi">
-      <div className="chips" role="group" aria-label="consonants">
-        {consonants.map((c) => (
-          <button key={c} type="button" className={c === sel ? "chip on" : "chip"} onClick={() => setSel(c)}>
-            {c}
-          </button>
-        ))}
-      </div>
+      {groups.map((g) => (
+        <div key={g.title} className="cgroup">
+          <div className="cgroup-title">{g.title}</div>
+          <div className="chips" role="group" aria-label={g.title}>
+            {g.consonants.map((c) => (
+              <button key={c} type="button" className={c === sel ? "chip on" : "chip"} onClick={() => setSel(c)}>
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
       <svg viewBox="0 0 300 300" className="orbit-svg" role="img" aria-label={`${sel} with vowels`}>
         <circle cx={C} cy={C} r={R} fill="none" stroke="var(--line)" strokeWidth="2" strokeDasharray="5 5" />
         {labels.map((label, i) => {
@@ -41,7 +44,7 @@ function Barakhadi({
             <g key={label}>
               <line x1={C} y1={C} x2={x} y2={y} stroke="var(--line)" strokeWidth="1.5" />
               <circle cx={x} cy={y} r={27} fill="var(--card)" stroke="var(--accent)" strokeWidth="2.5" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="19" fill="var(--fg)">
+              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={label.length > 3 ? 16 : 19} fill="var(--fg)">
                 {label}
               </text>
             </g>
@@ -52,7 +55,7 @@ function Barakhadi({
           {sel}
         </text>
       </svg>
-      <p className="muted">wowels: {[...before, ...after].join(" ")}</p>
+      <p className="muted">wowels: {vowels.join(" ")}</p>
       {caption && <p className="muted">{caption}</p>}
     </div>
   );
@@ -150,7 +153,7 @@ function Ions() {
 
 export default function ChartView({ chart }: { chart: Chart }) {
   if (chart.kind === "barakhadi")
-    return <Barakhadi consonants={chart.consonants} before={chart.before} after={chart.after} caption={chart.caption} />;
+    return <Barakhadi groups={chart.groups} vowels={chart.vowels} caption={chart.caption} />;
   if (chart.kind === "ions") return <Ions />;
   return (
     <div className="chart">

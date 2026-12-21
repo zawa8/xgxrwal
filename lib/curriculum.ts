@@ -30,11 +30,12 @@ const little = (hindi: string[] = [], chartList: string[] = []) => [
   subject("ews"),
   subject("xnglohindi", hindi),
 ];
-// class 5-10
-const middle = (extra: Subject[] = []) => [
+// class 5-10 (class 9-10: science is split into physics / kemistry / biology; class 9 kemistry has the xnion kxtion chart)
+const middle = (n: number) => [
   subject("mxths"),
-  subject("science"),
-  ...extra,
+  ...(n >= 9
+    ? [subject("physics"), subject("kemistry", n === 9 ? ["xnion kxtion chart"] : []), subject("biology")]
+    : [subject("science")]),
   subject("social-science"),
   subject("xnglohindi", GRAMMAR),
 ];
@@ -52,11 +53,7 @@ export const curriculum: SchoolClass[] = [
   { title: "class 2", subjects: little(GRAMMAR, [ALPHA, DIGITS, DAYS, MONTHS, COLORS, VOWELS, WORDS, BODY, JOBS]) },
   { title: "class 3", subjects: little(GRAMMAR, [DAYS, MONTHS, VOWELS, WORDS, JOBS]) },
   { title: "class 4", subjects: little(GRAMMAR, [DAYS, MONTHS, VOWELS, WORDS]) },
-  ...range(5, 10).map((n) => ({
-    title: `class ${n}`,
-    // class 9: chemistry chart (anions, cations, compounds)
-    subjects: middle(n === 9 ? [subject("kemistry", ["xnion kxtion chart"])] : []),
-  })),
+  ...range(5, 10).map((n) => ({ title: `class ${n}`, subjects: middle(n) })),
   ...range(11, 12).map((n) => ({ title: `class ${n}`, subjects: senior() })),
   // subjects of these are not decided yet
   ...["commerce", "it", "zudicial", "pharmacy", "nursing"].map((title) => ({ title, subjects: [] as Subject[] })),

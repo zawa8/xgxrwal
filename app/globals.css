@@ -81,3 +81,5 @@ footer p a { margin: 0 10px; }
 .ion-table tbody th { background: var(--card); color: var(--accent); font-size: 1.2rem; white-space: nowrap; }
 .formula { font-size: 1.25rem; font-weight: 700; }
 .cname { font-size: 0.8em; color: var(--muted); line-height: 1.2; }
+.cgroup { margin-bottom: 8px; }
+.cgroup-title { color: var(--muted); font-size: 0.85em; margin-bottom: 2px; }

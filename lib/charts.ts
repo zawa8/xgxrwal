@@ -49,11 +49,15 @@ export const charts: Record<string, Chart> = {
   },
   "charts/wowels": {
     kind: "barakhadi",
-    // owner: wowels are x a aa e i u o ye yi h. x comes before the consonant (xk), the rest come after it (ka kaa ke ki ku ko kye kyi kh)
-    consonants: ["b", "c", "d", "f", "g", "h", "k", "l", "m", "n", "p", "r", "s", "t", "w", "y", "z"],
-    before: ["x"],
-    after: ["a", "aa", "e", "i", "u", "o", "ye", "yi", "h"],
-    caption: "x comes before consonant, rest come after it",
+    // owner: wowels are x a e i u o ye yi xu; consonants are of 3 types: hard, soft, normxl.
+    // vowels that start with x come before the consonant (xk), the others after it (ka). soft = hard + h (claude made the list)
+    groups: [
+      { title: "hard", consonants: ["k", "g", "c", "z", "t", "d", "p", "b", "s", "j", "q"] },
+      { title: "soft", consonants: ["kh", "gh", "ch", "zh", "th", "dh", "ph", "bh", "sh", "jh", "qh"] },
+      { title: "normxl", consonants: ["n", "m", "l", "y", "r", "w", "h", "v"] },
+    ],
+    vowels: ["x", "a", "e", "i", "u", "o", "ye", "yi", "xu"],
+    caption: "x wowels come before consonant, rest come after it",
   },
   "charts/shrir ke xng": {
     kind: "cards",
