@@ -20,7 +20,7 @@ const GRAMMAR = ["sngya", "srwnam", "wisheshn", "karxk", "praywaci", "muhawre"];
 
 // chart chapters of the "charts" subject (see lib/charts.ts)
 const ALPHA = "xnglo xlphabets", DIGITS = "dizits", DAYS = "deys", MONTHS = "mnth nems", COLORS = "color nems";
-const VOWELS = "wowels", WORDS = "word formasn";
+const VOWELS = "wowels", WORDS = "word formasn", BODY = "shrir ke xng", JOBS = "okyupesxns/rozgar";
 
 // nursery, lkg, ukg, class 1-4
 const little = (hindi: string[] = [], chartList: string[] = []) => [
@@ -31,7 +31,13 @@ const little = (hindi: string[] = [], chartList: string[] = []) => [
   subject("xnglohindi", hindi),
 ];
 // class 5-10
-const middle = () => [subject("mxths"), subject("science"), subject("social-science"), subject("xnglohindi", GRAMMAR)];
+const middle = (extra: Subject[] = []) => [
+  subject("mxths"),
+  subject("science"),
+  ...extra,
+  subject("social-science"),
+  subject("xnglohindi", GRAMMAR),
+];
 // class 11-12
 const senior = () =>
   ["xccountxncy", "economics", "chemistry", "physics", "biology", "mxths", "python", "ai", "computer"].map((t) => subject(t));
@@ -39,14 +45,18 @@ const senior = () =>
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 export const curriculum: SchoolClass[] = [
-  { title: "nursery", subjects: little([], [ALPHA, DIGITS, COLORS]) },
-  { title: "lkg", subjects: little([], [ALPHA, DIGITS, DAYS, COLORS]) },
-  { title: "ukg", subjects: little([], [ALPHA, DIGITS, DAYS, MONTHS, COLORS]) },
-  { title: "class 1", subjects: little(GRAMMAR, [ALPHA, DIGITS, DAYS, MONTHS, COLORS, VOWELS]) },
-  { title: "class 2", subjects: little(GRAMMAR, [ALPHA, DIGITS, DAYS, MONTHS, COLORS, VOWELS, WORDS]) },
-  { title: "class 3", subjects: little(GRAMMAR, [DAYS, MONTHS, VOWELS, WORDS]) },
+  { title: "nursery", subjects: little([], [ALPHA, DIGITS, COLORS, BODY]) },
+  { title: "lkg", subjects: little([], [ALPHA, DIGITS, DAYS, COLORS, BODY]) },
+  { title: "ukg", subjects: little([], [ALPHA, DIGITS, DAYS, MONTHS, COLORS, BODY, JOBS]) },
+  { title: "class 1", subjects: little(GRAMMAR, [ALPHA, DIGITS, DAYS, MONTHS, COLORS, VOWELS, BODY, JOBS]) },
+  { title: "class 2", subjects: little(GRAMMAR, [ALPHA, DIGITS, DAYS, MONTHS, COLORS, VOWELS, WORDS, BODY, JOBS]) },
+  { title: "class 3", subjects: little(GRAMMAR, [DAYS, MONTHS, VOWELS, WORDS, JOBS]) },
   { title: "class 4", subjects: little(GRAMMAR, [DAYS, MONTHS, VOWELS, WORDS]) },
-  ...range(5, 10).map((n) => ({ title: `class ${n}`, subjects: middle() })),
+  ...range(5, 10).map((n) => ({
+    title: `class ${n}`,
+    // class 9: chemistry chart (anions, cations, compounds)
+    subjects: middle(n === 9 ? [subject("kemistry", ["xnion kxtion chart"])] : []),
+  })),
   ...range(11, 12).map((n) => ({ title: `class ${n}`, subjects: senior() })),
   // subjects of these are not decided yet
   ...["commerce", "it", "zudicial", "pharmacy", "nursing"].map((title) => ({ title, subjects: [] as Subject[] })),

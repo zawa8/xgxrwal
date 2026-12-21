@@ -21,15 +21,24 @@ next.js 15 (app router) + typescript, static site, no database. `qrcode` for the
 - `components/Donate.tsx` - UPI deep link + QR. `components/FontShell.tsx` + `FontPicker.tsx` - xnglo asc fonts for the whole site (from zawa8/xfont), picker top right, default xe 52, saved in localStorage `xgxrwalschool:font`.
 - media: `public/video/xnar-alu.mp4` (+ `poster.jpg`) animated lesson (python snake teaches rabbit, monkey, bear "x se xnar, a se alu"), section `widio`; `public/flag.png` india tricolor with xnglo letters (xh52asc / xp52asc), in "kuick rule". made by `tools/video/` (see its README); voice is robotic espeak-ng hindi.
 
-## chart chapters (subject `charts`) and which class gets them
-owner gave the content; he said "you decide" for the classes, so this assignment is claude's decision (easy to change in `lib/curriculum.ts`):
-- nursery: xnglo xlphabets, dizits, color nems
+## chart chapters and which class gets them
+owner gave the content; where he said "you decide" the class assignment is claude's decision (easy to change in `lib/curriculum.ts`). subject `charts`:
+- nursery: xnglo xlphabets, dizits, color nems, shrir ke xng
 - lkg: + deys
-- ukg: + mnth nems
+- ukg: + mnth nems, okyupesxns/rozgar
 - class 1: + wowels
 - class 2: + word formasn
-- class 3, class 4: deys, mnth nems, wowels, word formasn
-chapters: `xnglo xlphabets` (23 letters x a e i u o h c g w b d f k l m n p r s t y z, each with picture words; owner's words for x a e i u, all other words were proposed by claude - owner must review), `dizits` (1wn 2tuu 3three 4four 5faiw 6siks 7sewen 8eet 9nain 10ten), `deys` (sndey mndey tiyusdey wednesday thursday fraidey seterdey), `mnth nems` (owner's spelling; day counts added by claude, frwri 28/29), `color nems` (red(lal) blue(nila) + 8 more), `wowels` (barakhadi: consonant in the center circle, vowel combinations in orbit circles; consonants b c d f g h k l m n p r s t w y z), `word formasn` (class 2-4: 2-chr fl zl hl nl, 3-chr kml, 4-chr nila + more words by claude).
+- class 3: deys, mnth nems, wowels, word formasn, okyupesxns/rozgar
+- class 4: deys, mnth nems, wowels, word formasn
+- class 9 only: subject `kemistry` > chapter `xnion kxtion chart` (owner wrote "9-kemistry-xnion_kxtion_chart"; note 11-12 use `chemistry`, 5-10 have `science`)
+chapters:
+- `xnglo xlphabets` (23 letters x a e i u o h c g w b d f k l m n p r s t y z, each with picture words; owner's words for x a e i u, all other words proposed by claude - owner must review), `dizits` (1wn 2tuu 3three 4four 5faiw 6siks 7sewen 8eet 9nain 10ten), `deys` (sndey mndey tiyusdey wednesday thursday fraidey seterdey), `mnth nems` (owner's spelling; day counts added by claude, frwri 28/29), `color nems` (red(lal) blue(nila) + 8 more).
+- `wowels` (barakhadi orbit): consonant in the center circle, vowel combinations in orbit circles. owner: wowels are `x a aa e i u o ye yi h`; `x` comes before the consonant (xk), the rest after it (ka kaa ke ki ku ko kye kyi kh). data: `before` / `after` in `lib/charts.ts`. consonants b c d f g h k l m n p r s t w y z.
+- `word formasn` (class 2-4): 2-chr fl zl hl nl (owner) + wn, 3-chr kml (owner) + more, 4-chr nila (owner) + more.
+- `shrir ke xng` (body parts): owner: hath htheli kohni akh nak kan ...; 12 more by claude (munh dant zibh ungli xngutha pair tang ghutna dil dimag hddi bazu).
+- `okyupesxns/rozgar` (jobs): owner: teylr(drzi) moci(koblr) dukandar(shopkeeper) doktr ...; 13 more by claude (hindi name + english in brackets).
+- `xnion kxtion chart` (class 9 kemistry): owner: anions oh- cl-, cations h+ na+ k+ ca2+, plus a table of their compounds (nacl naoh cacl2 ca(oh)2 ...). claude added anions no3- so42- co32- and cations mg2+ al3+; the table is computed by the valency criss-cross rule in `lib/ions.ts` (`compound()`), with names (h+oh- = h2o water; acids for h+). formulas are lowercase e23 like the owner writes.
+pictures: emoji (unicode <= 12, old phones) + 7 small drawings in `lib/pics.ts` (pomegranate, guava, sugarcane, plough, lotus, elbow, knee).
 
 ## text rules (important)
 - site text is in xnglo spelling, shown with xnglo asc fonts: lowercase, only e23 letters `x a e i u o h c g w b d f k l m n p r s t y z` (no j, q, v), e.g. `zudicial`, `xccountxncy`, `mxths`, `donxtion`. english words: j->z, q->k, v->w, `-tion` -> `sn`.
@@ -41,9 +50,9 @@ chapters: `xnglo xlphabets` (23 letters x a e i u o h c g w b d f k l m n p r s 
 `NEXT_PUBLIC_UPI_ID` (e.g. name@paytm), `NEXT_PUBLIC_UPI_NAME` - public, build time. owner said he will add them; without them the site shows "donations will start soon". no payment gateway: payments are checked by hand in his UPI app.
 
 ## status (2026-12-20)
-done: home page (name, location, tagline, about + donate button, widio, kuick rule + flag, how fbse is different, 3 select boxes, free demo class, donate, footer links), classes/subjects, xnglohindi lessons for chapters sngya srwnam wisheshn karxk muhawre (classes 1-10, same text), all chart chapters above.
+done (2026-12-21): charts shrir ke xng, okyupesxns/rozgar, class 9 xnion kxtion chart, wowels with 10 vowels. earlier: home page (name, location, tagline, about + donate button, widio, kuick rule + flag, how fbse is different, 3 select boxes, free demo class, donate, footer links), classes/subjects, xnglohindi lessons for chapters sngya srwnam wisheshn karxk muhawre (classes 1-10, same text), all chart chapters above.
 open / to do:
-- ask owner: wowels orbit - he wrote `k : ka, ke, ki, ku, ko, kh, xm`; shown as ka ke ki ku ko kh kxm (`orbit` in `lib/charts.ts`) - are the last two meant to be kxh / kxm (visarga / anusvara)?
+- ask owner: is `kemistry` (class 9) the right spelling and should class 9-10 `science` be split into kemistry / physics / biology? (11-12 use `chemistry`).
 - chapter `praywaci` (xnglohindi) has no lesson yet (owner did not list it). other chapters (mxths, science, social-science, poems, ews, 11-12 subjects ...) are empty - owner adds them slowly; hindi lessons written by claude must be checked by the owner (teacher).
 - owner must review the picture words claude proposed for the alphabet chart and the pictures (emoji look different on each phone).
 - real contact details in `lib/site.ts`, set UPI env vars, look at fonts / video / charts on real phones (nobody has seen them on a phone yet), custom domain later, better voice for the video (owner can send his own recording).

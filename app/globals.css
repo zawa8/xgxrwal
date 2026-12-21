@@ -74,3 +74,10 @@ footer p a { margin: 0 10px; }
 .barakhadi .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 .barakhadi .chip { padding: 6px 14px; font-size: 1.2rem; }
 .orbit-svg { display: block; width: 100%; max-width: 380px; margin: 0 auto; }
+.tablewrap { overflow-x: auto; }
+.ion-table { border-collapse: collapse; width: 100%; min-width: 560px; text-align: center; }
+.ion-table th, .ion-table td { border: 1px solid var(--line); padding: 8px 6px; vertical-align: top; }
+.ion-table thead th { background: var(--card); color: var(--accent); font-size: 1.2rem; }
+.ion-table tbody th { background: var(--card); color: var(--accent); font-size: 1.2rem; white-space: nowrap; }
+.formula { font-size: 1.25rem; font-weight: 700; }
+.cname { font-size: 0.8em; color: var(--muted); line-height: 1.2; }

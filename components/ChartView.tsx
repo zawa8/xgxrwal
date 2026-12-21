@@ -3,12 +3,25 @@
 import { useState } from "react";
 import Pic from "@/components/Pic";
 import type { Chart } from "@/lib/chart-types";
+import { anions, cations, compound, type Ion } from "@/lib/ions";
 
-function Barakhadi({ consonants, orbit }: { consonants: string[]; orbit: string[] }) {
+// consonant in the center circle, vowel combinations in orbit circles (x before the consonant, the rest after it)
+function Barakhadi({
+  consonants,
+  before,
+  after,
+  caption,
+}: {
+  consonants: string[];
+  before: string[];
+  after: string[];
+  caption?: string;
+}) {
   const [sel, setSel] = useState(consonants[0]);
-  const N = orbit.length;
+  const labels = [...before.map((v) => v + sel), ...after.map((v) => sel + v)];
+  const N = labels.length;
   const C = 150; // center
-  const R = 104; // orbit radius
+  const R = 108; // orbit radius
   return (
     <div className="barakhadi">
       <div className="chips" role="group" aria-label="consonants">
@@ -20,31 +33,125 @@ function Barakhadi({ consonants, orbit }: { consonants: string[]; orbit: string[
       </div>
       <svg viewBox="0 0 300 300" className="orbit-svg" role="img" aria-label={`${sel} with vowels`}>
         <circle cx={C} cy={C} r={R} fill="none" stroke="var(--line)" strokeWidth="2" strokeDasharray="5 5" />
-        {orbit.map((o, i) => {
+        {labels.map((label, i) => {
           const a = -Math.PI / 2 + (2 * Math.PI * i) / N;
           const x = C + R * Math.cos(a);
           const y = C + R * Math.sin(a);
           return (
-            <g key={o}>
+            <g key={label}>
               <line x1={C} y1={C} x2={x} y2={y} stroke="var(--line)" strokeWidth="1.5" />
-              <circle cx={x} cy={y} r={31} fill="var(--card)" stroke="var(--accent)" strokeWidth="2.5" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="22" fill="var(--fg)">
-                {sel + o}
+              <circle cx={x} cy={y} r={27} fill="var(--card)" stroke="var(--accent)" strokeWidth="2.5" />
+              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="19" fill="var(--fg)">
+                {label}
               </text>
             </g>
           );
         })}
-        <circle cx={C} cy={C} r={42} fill="var(--accent)" />
-        <text x={C} y={C} textAnchor="middle" dominantBaseline="central" fontSize="44" fill="var(--accent-fg)">
+        <circle cx={C} cy={C} r={40} fill="var(--accent)" />
+        <text x={C} y={C} textAnchor="middle" dominantBaseline="central" fontSize="42" fill="var(--accent-fg)">
           {sel}
         </text>
       </svg>
+      <p className="muted">wowels: {[...before, ...after].join(" ")}</p>
+      {caption && <p className="muted">{caption}</p>}
+    </div>
+  );
+}
+
+// "ca2+" -> ca + small raised 2+ ; "so4" -> so + small lowered 4
+function Formula({ f }: { f: string }) {
+  return (
+    <>
+      {f.split(/(\d+)/).map((p, i) => (/^\d+$/.test(p) ? <sub key={i}>{p}</sub> : p))}
+    </>
+  );
+}
+function IonSym({ ion, sign }: { ion: Ion; sign: "+" | "-" }) {
+  return (
+    <>
+      <Formula f={ion.sym} />
+      <sup>
+        {ion.charge > 1 ? ion.charge : ""}
+        {sign}
+      </sup>
+    </>
+  );
+}
+
+function Ions() {
+  return (
+    <div className="chart">
+      <section className="csec">
+        <h3 className="ctitle">xnion (-)</h3>
+        <div className="cgrid">
+          {anions.map((a) => (
+            <div key={a.sym} className="ccard">
+              <div className="cbig plain-font">
+                <IonSym ion={a} sign="-" />
+              </div>
+              <div className="ctext">{a.name}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="csec">
+        <h3 className="ctitle">kxtion (+)</h3>
+        <div className="cgrid">
+          {cations.map((c) => (
+            <div key={c.sym} className="ccard">
+              <div className="cbig plain-font">
+                <IonSym ion={c} sign="+" />
+              </div>
+              <div className="ctext">{c.name}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="csec">
+        <h3 className="ctitle">kompounds</h3>
+        <div className="tablewrap">
+          <table className="ion-table">
+            <thead>
+              <tr>
+                <th />
+                {anions.map((a) => (
+                  <th key={a.sym} className="plain-font">
+                    <IonSym ion={a} sign="-" />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {cations.map((c) => (
+                <tr key={c.sym}>
+                  <th className="plain-font">
+                    <IonSym ion={c} sign="+" />
+                  </th>
+                  {anions.map((a) => {
+                    const x = compound(c, a);
+                    return (
+                      <td key={a.sym}>
+                        <div className="formula plain-font">
+                          <Formula f={x.formula} />
+                        </div>
+                        <div className="cname">{x.name}</div>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
   );
 }
 
 export default function ChartView({ chart }: { chart: Chart }) {
-  if (chart.kind === "barakhadi") return <Barakhadi consonants={chart.consonants} orbit={chart.orbit} />;
+  if (chart.kind === "barakhadi")
+    return <Barakhadi consonants={chart.consonants} before={chart.before} after={chart.after} caption={chart.caption} />;
+  if (chart.kind === "ions") return <Ions />;
   return (
     <div className="chart">
       {chart.sections.map((s, i) => (
