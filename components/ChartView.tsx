@@ -5,7 +5,7 @@ import Pic from "@/components/Pic";
 import type { Chart } from "@/lib/chart-types";
 import { anions, cations, compound, type Ion } from "@/lib/ions";
 
-// consonant in the center circle, vowel combinations in orbit circles (x vowels before the consonant, the rest after it)
+// consonant in the center circle, vowel combinations in orbit circles (only the vowel x comes before the consonant, all others after it)
 function Barakhadi({
   groups,
   vowels,
@@ -16,7 +16,7 @@ function Barakhadi({
   caption?: string;
 }) {
   const [sel, setSel] = useState(groups[0].consonants[0]);
-  const labels = vowels.map((v) => (v.startsWith("x") ? v + sel : sel + v));
+  const labels = vowels.map((v) => (v === "x" ? v + sel : sel + v));
   const N = labels.length;
   const C = 150; // center
   const R = 108; // orbit radius

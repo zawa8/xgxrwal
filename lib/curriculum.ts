@@ -32,7 +32,8 @@ const little = (hindi: string[] = [], chartList: string[] = []) => [
 ];
 // class 5-10 (class 9-10: science is split into physics / kemistry / biology; class 9 kemistry has the xnion kxtion chart)
 const middle = (n: number) => [
-  subject("mxths"),
+  subject("mxths5"),
+  subject("gnit4"),
   ...(n >= 9
     ? [subject("physics"), subject("kemistry", n === 9 ? ["xnion kxtion chart"] : []), subject("biology")]
     : [subject("science")]),
@@ -41,7 +42,7 @@ const middle = (n: number) => [
 ];
 // class 11-12
 const senior = () =>
-  ["xccountxncy", "economics", "chemistry", "physics", "biology", "mxths", "python", "ai", "computer"].map((t) => subject(t));
+  ["xccountxncy", "economics", "chemistry", "physics", "biology", "mxths5", "gnit4", "python", "ai", "computer"].map((t) => subject(t));
 
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
@@ -56,5 +57,5 @@ export const curriculum: SchoolClass[] = [
   ...range(5, 10).map((n) => ({ title: `class ${n}`, subjects: middle(n) })),
   ...range(11, 12).map((n) => ({ title: `class ${n}`, subjects: senior() })),
   // subjects of these are not decided yet
-  ...["commerce", "it", "zudicial", "pharmacy", "nursing"].map((title) => ({ title, subjects: [] as Subject[] })),
+  ...["commerce", "it", "zudicial", "pharmesi", "nursing", "medisin", "bsc-mlt"].map((title) => ({ title, subjects: [] as Subject[] })),
 ];
