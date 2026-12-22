@@ -83,3 +83,5 @@ footer p a { margin: 0 10px; }
 .cname { font-size: 0.8em; color: var(--muted); line-height: 1.2; }
 .cgroup { margin-bottom: 8px; }
 .cgroup-title { color: var(--muted); font-size: 0.85em; margin-bottom: 2px; }
+.vfig { margin: 0 0 20px; }
+.vfig figcaption { color: var(--muted); margin-top: 6px; }

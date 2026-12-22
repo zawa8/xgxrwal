@@ -27,10 +27,15 @@ export default function Home() {
         </section>
 
         <section id="widio">
-          <h2>{site.video.title}</h2>
-          <video className="video" controls playsInline preload="metadata" poster={site.video.poster}>
-            <source src={site.video.src} type="video/mp4" />
-          </video>
+          <h2>{site.videoTitle}</h2>
+          {site.videos.map((v) => (
+            <figure key={v.src} className="vfig">
+              <video className="video" controls playsInline preload="metadata" poster={v.poster}>
+                <source src={v.src} type="video/mp4" />
+              </video>
+              <figcaption>{v.caption}</figcaption>
+            </figure>
+          ))}
         </section>
 
         <section id="rule">

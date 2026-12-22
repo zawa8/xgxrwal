@@ -1,4 +1,4 @@
-# CLAUDE.md - hand-over for zawa8/xgxrwalschool (xgxrwalschool.vercel.app)
+# CLAUDE.md - hand-over for zawa8/xgxrwal (xgxrwal.vercel.app)
 
 read this file first in every new session. it is written so that xgxrwal school work can go on in its own separate session (xks has its own CLAUDE.md in zawa8/xks).
 

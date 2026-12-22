@@ -1,6 +1,6 @@
-# xgxrwalschool
+# xgxrwal
 
-xgxrwalschool.vercel.app - website of the online school "xgxrwal onlain widya niketxn".
+xgxrwal.vercel.app - website of the online school "xgxrwal onlain widya niketxn".
 
 - next.js (app router) + typescript, no database needed
 - all text is in `lib/site.ts` (name, tagline, about, contact) - edit that file

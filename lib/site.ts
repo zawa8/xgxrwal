@@ -5,7 +5,12 @@ export const site = {
   tagline: "xgxrwal onlain school prowaids education onlain in xnglo medium instead of hindi or english.",
   about: "our school is free (fbse free boxrd of secondxry educxtion). but tu surwiwe wi need donxtion. so pliiz support us",
 
-  video: { title: "widio", src: "/video/xnar-alu.mp4", poster: "/video/poster.jpg" },
+  // videos of the "widio" section (files in public/video)
+  videos: [
+    { src: "/video/xnar-alu.mp4", poster: "/video/poster.jpg", caption: "x se xnar, a se alu" },
+    { src: "/video/adhar-sparrow.mp4", poster: "/video/adhar-sparrow.jpg", caption: "x se xnar, a se adhar" },
+  ],
+  videoTitle: "widio",
 
   // how to read xnglo - shown in the font selected in the font picker
   rule: {
