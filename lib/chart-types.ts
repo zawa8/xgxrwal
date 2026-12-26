@@ -1,4 +1,4 @@
-export type SvgPic = "pomegranate" | "guava" | "sugarcane" | "plough" | "lotus" | "elbow" | "knee";
+export type SvgPic = "pomegranate" | "guava" | "sugarcane" | "plough" | "lotus" | "elbow" | "knee" | "incense" | "inside" | "flour" | "floor" | "mirror" | "tamarind" | "idli" | "froth" | "waterfall";
 export type Pic = { emoji?: string; svg?: SvgPic; color?: string };
 export type ChartCard = { text: string; note?: string; big?: string; pic?: Pic };
 export type ChartSection = { title?: string; cards: ChartCard[] };

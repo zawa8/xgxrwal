@@ -1,4 +1,4 @@
-# xgxrwal
+# xgxrwalschool
 
 xgxrwal.vercel.app - website of the online school "xgxrwal onlain widya niketxn".
 

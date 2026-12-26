@@ -1,5 +1,7 @@
+import ChartView from "@/components/ChartView";
 import ClassPicker from "@/components/ClassPicker";
 import Donate from "@/components/Donate";
+import { charts } from "@/lib/charts";
 import { site } from "@/lib/site";
 
 export default function Home() {
@@ -13,6 +15,7 @@ export default function Home() {
         <p className="where">{site.location}</p>
         <p>{site.tagline}</p>
         <nav>
+          <a href="#wowels">wowels</a>
           <a href="#classes">classes</a>
           <a href="#demo">{site.demo.title}</a>
           <a href="#donate">donate</a>
@@ -24,6 +27,11 @@ export default function Home() {
         <section id="about">
           <p className="lead">{site.about}</p>
           <a className="btn" href="#donate">donate</a>
+        </section>
+
+        <section id="wowels">
+          <h2>wowels</h2>
+          <ChartView chart={charts["charts/wowels"]} />
         </section>
 
         <section id="widio">

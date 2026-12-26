@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Pic from "@/components/Pic";
 import type { Chart } from "@/lib/chart-types";
 import { anions, cations, compound, type Ion } from "@/lib/ions";
+import { wordsFor } from "@/lib/words";
 
-// consonant in the center circle, vowel combinations in orbit circles (only the vowel x comes before the consonant, all others after it)
+// consonant in the center circle, vowel combinations in orbit circles (only the vowel x comes before the consonant, all others after it).
+// tap a circle -> it speaks its own sound (public/audio/wowels/<label>.mp3): k = the sound k (not the letter name "kay"), ke = the sound ke
 function Barakhadi({
   groups,
   vowels,
@@ -16,10 +18,40 @@ function Barakhadi({
   caption?: string;
 }) {
   const [sel, setSel] = useState(groups[0].consonants[0]);
+  const [playing, setPlaying] = useState("");
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+  const speak = (label: string) => {
+    try {
+      audio.current?.pause();
+      const a = new Audio(`/audio/wowels/${label}.mp3`);
+      audio.current = a;
+      setPlaying(label);
+      a.onended = () => setPlaying("");
+      a.onerror = () => setPlaying("");
+      a.play().catch(() => setPlaying(""));
+    } catch {
+      setPlaying("");
+    }
+  };
+  const press = (label: string) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-label": `sound ${label}`,
+    onClick: () => speak(label),
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        speak(label);
+      }
+    },
+  });
+
   const labels = vowels.map((v) => (v === "x" ? v + sel : sel + v));
   const N = labels.length;
   const C = 150; // center
   const R = 108; // orbit radius
+  const words = wordsFor(sel);
   return (
     <div className="barakhadi">
       {groups.map((g) => (
@@ -27,36 +59,66 @@ function Barakhadi({
           <div className="cgroup-title">{g.title}</div>
           <div className="chips" role="group" aria-label={g.title}>
             {g.consonants.map((c) => (
-              <button key={c} type="button" className={c === sel ? "chip on" : "chip"} onClick={() => setSel(c)}>
+              <button
+                key={c}
+                type="button"
+                className={c === sel ? "chip on" : "chip"}
+                onClick={() => {
+                  setSel(c);
+                  speak(c);
+                }}
+              >
                 {c}
               </button>
             ))}
           </div>
         </div>
       ))}
-      <svg viewBox="0 0 300 300" className="orbit-svg" role="img" aria-label={`${sel} with vowels`}>
+      <svg viewBox="0 0 300 300" className="orbit-svg" role="group" aria-label={`${sel} with vowels`}>
         <circle cx={C} cy={C} r={R} fill="none" stroke="var(--line)" strokeWidth="2" strokeDasharray="5 5" />
         {labels.map((label, i) => {
           const a = -Math.PI / 2 + (2 * Math.PI * i) / N;
           const x = C + R * Math.cos(a);
           const y = C + R * Math.sin(a);
+          const on = playing === label;
           return (
-            <g key={label}>
+            <g key={label} {...press(label)}>
               <line x1={C} y1={C} x2={x} y2={y} stroke="var(--line)" strokeWidth="1.5" />
-              <circle cx={x} cy={y} r={27} fill="var(--card)" stroke="var(--accent)" strokeWidth="2.5" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={label.length > 3 ? 16 : 19} fill="var(--fg)">
+              <circle cx={x} cy={y} r={27} fill={on ? "var(--accent)" : "var(--card)"} stroke="var(--accent)" strokeWidth="2.5" />
+              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize={label.length > 3 ? 16 : 19} fill={on ? "var(--accent-fg)" : "var(--fg)"}>
                 {label}
               </text>
             </g>
           );
         })}
-        <circle cx={C} cy={C} r={40} fill="var(--accent)" />
-        <text x={C} y={C} textAnchor="middle" dominantBaseline="central" fontSize="42" fill="var(--accent-fg)">
-          {sel}
-        </text>
+        <g {...press(sel)}>
+          <circle cx={C} cy={C} r={40} fill="var(--accent)" stroke={playing === sel ? "var(--fg)" : "var(--accent)"} strokeWidth="4" />
+          <text x={C} y={C} textAnchor="middle" dominantBaseline="central" fontSize="42" fill="var(--accent-fg)">
+            {sel}
+          </text>
+        </g>
       </svg>
       <p className="muted">wowels: {vowels.join(" ")}</p>
       {caption && <p className="muted">{caption}</p>}
+
+      <section className="csec">
+        <h3 className="ctitle">{sel} wrds</h3>
+        {words.length === 0 ? (
+          <p className="muted">wrds will be added soon.</p>
+        ) : (
+          <div className="cgrid">
+            {words.map((w) => (
+              <div key={w.text} className="ccard">
+                <div className="cpic">
+                  <Pic pic={w.pic} />
+                </div>
+                <div className="ctext">{w.text}</div>
+                {w.note && <div className="cnote">{w.note}</div>}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

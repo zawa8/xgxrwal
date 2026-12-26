@@ -6,10 +6,10 @@ export const charts: Record<string, Chart> = {
   "charts/xnglo xlphabets": {
     kind: "cards",
     sections: [
-      { title: "x", cards: [{ text: "xnar", pic: { svg: "pomegranate" } }, { text: "xmrud", pic: { svg: "guava" } }, { text: "xpple", pic: { emoji: "\u{1F34E}" } }, { text: "xrzun", pic: { emoji: "\u{1F3F9}" } }] },
-      { title: "a", cards: [{ text: "alu", pic: { emoji: "\u{1F954}" } }, { text: "aam", pic: { emoji: "\u{1F96D}" } }, { text: "aakh", pic: { emoji: "\u{1F441}\uFE0F" } }] },
-      { title: "e", cards: [{ text: "enxk", pic: { emoji: "\u{1F453}" } }, { text: "erri", note: "xnkle", pic: { emoji: "\u{1F9B6}" } }] },
-      { title: "i", cards: [{ text: "iit", note: "brick", pic: { emoji: "\u{1F9F1}" } }, { text: "iikh", note: "sugxrken", pic: { svg: "sugarcane" } }, { text: "inzn", pic: { emoji: "\u{1F682}" } }] },
+      { title: "x", cards: [{ text: "xnar", pic: { svg: "pomegranate" } }, { text: "xmrud", pic: { svg: "guava" } }, { text: "xpple", pic: { emoji: "\u{1F34E}" } }, { text: "xrzun", pic: { emoji: "\u{1F3F9}" } }, { text: "xgxrbtti", pic: { svg: "incense" } }, { text: "xnda", pic: { emoji: "\u{1F95A}" } }, { text: "xmerika", pic: { emoji: "\u{1F5FD}" } }, { text: "xfrika", pic: { emoji: "\u{1F30D}" } }, { text: "xzgr", pic: { emoji: "\u{1F40D}" } }, { text: "xndr", note: "in", pic: { svg: "inside" } }, { text: "xndroid", pic: { emoji: "\u{1F916}" } } ] },
+      { title: "a", cards: [{ text: "alu", pic: { emoji: "\u{1F954}" } }, { text: "aam", pic: { emoji: "\u{1F96D}" } }, { text: "aakh", pic: { emoji: "\u{1F441}\uFE0F" } }, { text: "ata", note: "flour", pic: { svg: "flour" } }, { text: "angxn", note: "floor", pic: { svg: "floor" } }, { text: "aina", note: "mirror", pic: { svg: "mirror" } }, { text: "arti", note: "worship with diya", pic: { emoji: "\u{1FA94}" } } ] },
+      { title: "e", cards: [{ text: "enxk", pic: { emoji: "\u{1F453}" } }, { text: "erri", note: "xnkle", pic: { emoji: "\u{1F9B6}" } }, { text: "eet", note: "8", pic: { emoji: "8\uFE0F\u20E3" } }, { text: "eliphent", note: "hathi", pic: { emoji: "\u{1F418}" } } ] },
+      { title: "i", cards: [{ text: "iit", note: "brick", pic: { emoji: "\u{1F9F1}" } }, { text: "iikh", note: "sugxrken", pic: { svg: "sugarcane" } }, { text: "inzn", pic: { emoji: "\u{1F682}" } }, { text: "imli", pic: { svg: "tamarind" } }, { text: "idli", pic: { svg: "idli" } } ] },
       { title: "u", cards: [{ text: "ullu", pic: { emoji: "\u{1F989}" } }, { text: "uut", pic: { emoji: "\u{1F42B}" } }] },
       { title: "o", cards: [{ text: "ozar", pic: { emoji: "\u{1F6E0}\uFE0F" } }, { text: "oth", pic: { emoji: "\u{1F444}" } }] },
       { title: "h", cards: [{ text: "hath", pic: { emoji: "\u{270B}" } }, { text: "hl", pic: { svg: "plough" } }, { text: "hathi", pic: { emoji: "\u{1F418}" } }] },
@@ -23,12 +23,12 @@ export const charts: Record<string, Chart> = {
       { title: "l", cards: [{ text: "lomri", pic: { emoji: "\u{1F98A}" } }, { text: "lal", pic: { color: "#e53935" } }] },
       { title: "m", cards: [{ text: "mchli", pic: { emoji: "\u{1F41F}" } }, { text: "mor", pic: { emoji: "\u{1F99A}" } }, { text: "mkan", pic: { emoji: "\u{1F3E0}" } }] },
       { title: "n", cards: [{ text: "nl", pic: { emoji: "\u{1F6B0}" } }, { text: "naw", pic: { emoji: "\u{26F5}" } }, { text: "ndi", pic: { emoji: "\u{1F3DE}\uFE0F" } }] },
-      { title: "p", cards: [{ text: "ptng", pic: { emoji: "\u{1FA81}" } }, { text: "ptr", pic: { emoji: "\u{2709}\uFE0F" } }] },
+      { title: "p", cards: [{ text: "ptng", pic: { emoji: "\u{1FA81}" } }, { text: "ptr", pic: { emoji: "\u{2709}\uFE0F" } }, { text: "pvarr", note: "mounten", pic: { emoji: "\u26F0\uFE0F" } } ] },
       { title: "r", cards: [{ text: "rel", pic: { emoji: "\u{1F686}" } }, { text: "riksha", pic: { emoji: "\u{1F6FA}" } }] },
       { title: "s", cards: [{ text: "samp", pic: { emoji: "\u{1F40D}" } }, { text: "surz", pic: { emoji: "\u{2600}\uFE0F" } }] },
       { title: "t", cards: [{ text: "tara", pic: { emoji: "\u{2B50}" } }, { text: "tota", pic: { emoji: "\u{1F99C}" } }, { text: "tmatr", pic: { emoji: "\u{1F345}" } }] },
       { title: "y", cards: [{ text: "yog", pic: { emoji: "\u{1F9D8}" } }] },
-      { title: "z", cards: [{ text: "zl", pic: { emoji: "\u{1F4A7}" } }, { text: "zhaz", pic: { emoji: "\u{1F6A2}" } }, { text: "zebra", pic: { emoji: "\u{1F993}" } }] }
+      { title: "z", cards: [{ text: "zl", pic: { emoji: "\u{1F4A7}" } }, { text: "zvaz", note: "ship", pic: { emoji: "\u{1F6A2}" } }, { text: "zebra", pic: { emoji: "\u{1F993}" } }, { text: "zhag", note: "froth", pic: { svg: "froth" } }, { text: "zhrna", pic: { svg: "waterfall" } } ] }
     ],
   },
   "charts/dizits": {

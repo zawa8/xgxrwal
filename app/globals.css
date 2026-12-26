@@ -85,3 +85,17 @@ footer p a { margin: 0 10px; }
 .cgroup-title { color: var(--muted); font-size: 0.85em; margin-bottom: 2px; }
 .vfig { margin: 0 0 20px; }
 .vfig figcaption { color: var(--muted); margin-top: 6px; }
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
+.quiz { width: 100%; }
+.qscore { font-weight: 700; margin-bottom: 8px; display: flex; gap: 12px; align-items: center; }
+.qitem { border-top: 1px solid var(--line); padding: 12px 0; }
+.qq { margin: 0 0 8px; font-weight: 700; }
+.qopts { display: grid; gap: 8px; }
+.qopt { text-align: left; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; cursor: pointer; }
+.qopt:disabled { cursor: default; }
+.qopt.right { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+.qopt.wrong { background: #c62828; color: #fff; border-color: #c62828; }
+.qwhy { margin: 8px 0 0; color: var(--muted); }
+.orbit-svg [role="button"] { cursor: pointer; }
+.orbit-svg [role="button"]:focus { outline: none; }
+.orbit-svg [role="button"]:focus circle { stroke-width: 4; }
